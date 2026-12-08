@@ -1,5 +1,6 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import DockNav, { type DockTab } from "./DockNav"
 import { waLink } from "@/lib/contact"
 
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n))
@@ -16,31 +17,21 @@ function useScroll(cb: () => void, deps: unknown[] = []) {
   }, deps)
 }
 
-// Menu claro sobre vídeo, escuro sobre as seções claras.
+const TABS: DockTab[] = [
+  { label: "Imóveis", panel: { type: "split", items: [
+    { title: "W Residences", desc: "Alto padrão, atendimento discreto", href: "#imoveis", img: "/media/hero-ia.jpg" },
+    { title: "Por dentro", desc: "Os ambientes de perto", href: "#ambientes", img: "/media/v/v8.jpg" },
+    { title: "Localidades", desc: "Onde eu atuo", href: "#bi-localidades", img: "/media/v/v33.jpg" },
+  ] } },
+  { label: "Patrícia", panel: { type: "cards", items: [
+    { title: "Atuação", desc: "Comprar, vender, investir", href: "#atuacao", img: "/media/patricia.jpg" },
+    { title: "Sobre", desc: "Conexões e histórias", href: "#sobre", img: "/media/patricia-sobre.jpg" },
+    { title: "Contato", desc: "Marque a conversa", href: "#contato", img: "/media/v/v28.jpg" },
+  ] } },
+]
+
 export function Nav() {
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const on = () => {
-      const top = document.elementsFromPoint(innerWidth / 2, 28).find((e) => e.matches(".hero,.pin,.light,footer"))
-      ref.current?.classList.toggle("dark", !!top?.matches(".hero,.pin"))
-    }
-    on()
-    addEventListener("scroll", on, { passive: true })
-    return () => removeEventListener("scroll", on)
-  }, [])
-  return (
-    <nav ref={ref} className="dark">
-      <a href="#inicio" className="logo" aria-label="Patrícia Inocêncio">{/* eslint-disable-next-line @next/next/no-img-element */}<img className="nav-ap ap-claro" src="/logo-ap-claro.png" alt="AP" /><img className="nav-ap ap-escuro" src="/logo-ap.png" alt="" aria-hidden /></a>
-      <div className="links">
-        <a href="#inicio">Início</a>
-        <a href="#imoveis">Imóveis</a>
-        <a href="#atuacao">Atuação</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#contato">Contato</a>
-      </div>
-      <a className="btn-pill" href="#contato">Agendar visita<i aria-hidden>↗</i></a>
-    </nav>
-  )
+  return <DockNav brand={{ label: "Patrícia", href: "#inicio" }} tabs={TABS} cta={{ label: "Agendar visita", href: "#contato" }} />
 }
 
 // Elemento que desliza em ritmo diferente do scroll.
