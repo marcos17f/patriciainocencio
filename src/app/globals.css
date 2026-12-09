@@ -219,3 +219,7 @@ nav .ap-claro { display:block } nav .ap-escuro { display:none }
 nav:not(.dark) .ap-claro { display:none } nav:not(.dark) .ap-escuro { display:block }
 nav.dark .nav-ap { filter:none }
 .nav-ap { height:52px; width:auto }
+
+.totop { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 6px 20px rgba(84,33,35,.25); opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity .3s,transform .3s,background .2s,color .2s }
+.totop.show { opacity:1; transform:none; pointer-events:auto }
+.totop:hover { background:var(--burgundy); color:#fff }
