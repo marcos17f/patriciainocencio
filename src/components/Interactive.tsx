@@ -9,10 +9,13 @@ const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n))
 function useScroll(cb: () => void, deps: unknown[] = []) {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // no máximo uma execução por frame, para não travar a rolagem
+    let raf = 0
+    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(cb) }
     cb()
-    addEventListener("scroll", cb, { passive: true })
-    addEventListener("resize", cb)
-    return () => (removeEventListener("scroll", cb), removeEventListener("resize", cb))
+    addEventListener("scroll", run, { passive: true })
+    addEventListener("resize", run)
+    return () => (cancelAnimationFrame(raf), removeEventListener("scroll", run), removeEventListener("resize", run))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 }

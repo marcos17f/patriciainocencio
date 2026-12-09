@@ -1,7 +1,9 @@
 :root { --bg-glow:#FDEBEC; --bg-soft:#FAE0E1; --bg-base:#F6D5D8; --bg-edge:#F4CFD1; --burgundy:#542123; --burgundy-soft:#583638; --burgundy-deep:#682727; --rose-dark:#8E4140; --rose:#AD5B58; --rose-light:#C57976; --rose-shine:#DA9A97; --line:#B06A5E; --bg:var(--bg-soft); --ink:var(--burgundy); --mut:var(--burgundy-soft); --gold:linear-gradient(135deg,#DA9A97 0%,#C57976 30%,#AD5B58 60%,#8E4140 85%,#682727 100%) }
+/* gradiente numa camada fixa própria: `background-attachment:fixed` repinta a tela inteira a cada rolagem */
+body::before { content:''; position:fixed; inset:0; z-index:-1; background:radial-gradient(ellipse at center,#FDEBEC 0%,#FAE0E1 45%,#F6D5D8 75%,#F4CFD1 100%); pointer-events:none }
 * { box-sizing:border-box; margin:0; padding:0 }
 html { scroll-behavior:smooth }
-body { font-family:var(--f-corpo),Georgia,serif; font-size:18px; line-height:1.7; background:radial-gradient(ellipse at center,#FDEBEC 0%,#FAE0E1 45%,#F6D5D8 75%,#F4CFD1 100%) fixed; color:var(--ink); -webkit-font-smoothing:antialiased }
+body { font-family:var(--f-corpo),Georgia,serif; font-size:18px; line-height:1.7; background:#FAE0E1; color:var(--ink); -webkit-font-smoothing:antialiased }
 a { color:inherit; text-decoration:none }
 nav { position:fixed; inset:0 0 auto; z-index:20; display:flex; align-items:center; padding:18px clamp(16px,3vw,40px); color:var(--ink); transition:color .3s }
 nav.dark { color:#fff }
